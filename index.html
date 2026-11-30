@@ -768,6 +768,39 @@ h2.sp.in .w > span { transform: none; }
 .secline i { display: block; height: 100%; background: var(--sand); transform-origin: 0 50%; transform: scaleX(0); transition: transform 1s linear; }
 .until > p span { display: block; margin-top: 7px; color: var(--mist); letter-spacing: .2em; font-size: 11px; }
 
+
+/* partner add-ons */
+.pts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); margin-top: clamp(36px, 6vh, 64px); align-items: stretch; }
+.pt { background: var(--ivory); border: 1px solid rgba(96, 108, 124, .22); padding: clamp(24px, 2.6vw, 40px); }
+.pt .no, .pt .per, .pt .inc { color: var(--slate); }
+.pt .no { margin-bottom: 14px; }
+.pt h3 { min-height: 2.1em; }
+.pt .price { font-family: var(--display); font-size: clamp(3rem, 4.6vw, 4.6rem); line-height: .95; color: var(--slate); margin: 14px 0 10px; }
+.pt .per { font-size: 11px; line-height: 1.7; }
+.pt .tag { font-family: var(--display); font-size: 1.5rem; line-height: 1.15; color: var(--slate); margin: 18px 0 22px; }
+.pt .inc { font-size: 11px; line-height: 1.7; padding-top: 18px; border-top: 1px solid rgba(96, 108, 124, .22); }
+.pt ul li { position: relative; padding: 9px 0 0 18px; font-size: 15px; line-height: 1.55; }
+.pt ul li::before { content: ""; position: absolute; left: 0; top: 19px; width: 8px; height: 1px; background: var(--slate); }
+.pt .note { margin-top: 20px; font-size: 14px; line-height: 1.55; color: var(--slate); }
+.ptgo { margin-top: 34px; text-align: center; }
+.partners .ptgo .btn { background: var(--slate); color: var(--ivory); }
+@media (max-width: 960px) { .pts { grid-template-columns: 1fr; } .pt h3 { min-height: 0; } }
+/* video messages */
+.team { margin-top: clamp(44px, 7vh, 76px); }
+.team .kicker { justify-content: center; }
+.tv { display: flex; justify-content: center; gap: clamp(10px, 2vw, 28px); }
+.tv video { width: min(300px, 48%); aspect-ratio: 464 / 832; background: #000; }
+/* room galleries */
+.stay .btn.rooms { margin-top: 12px; font-family: var(--text); }
+.stay > img { cursor: pointer; }
+.gal { position: fixed; inset: 0; margin: auto; width: min(1000px, 94vw); max-height: 94vh; padding: 18px; border: 1px solid rgba(213, 204, 178, .3); background: rgb(var(--ink)); color: var(--ivory); }
+.gal::backdrop { background: rgba(var(--ink), .9); }
+.gal, .gal * { cursor: auto; }
+.gal button { cursor: pointer; padding: 12px 18px; border: 1px solid rgba(255, 251, 243, .4); font-size: 11px; }
+.gal .gtop, .gal .gnav { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.gal .shotbox { display: flex; align-items: center; justify-content: center; height: min(62vh, 620px); margin: 14px 0; }
+.gal .shotbox img { max-width: min(100%, 760px); max-height: 100%; width: 100%; height: 100%; object-fit: contain; }
+.gal p { margin-top: 12px; font-size: 13px; line-height: 1.5; color: var(--cream); text-align: center; }
 </style>
 </head>
 <body>
@@ -782,6 +815,7 @@ h2.sp.in .w > span { transform: none; }
       <ul class="caps">
         <li><a href="#experience">The experience</a></li>
         <li><a href="#stays">Stays</a></li>
+        <li><a href="#partners">Partners</a></li>
         <li><a href="#faculty">Faculty</a></li>
         <li><a href="#program">Program</a></li>
         <li><a href="#days">Five days</a></li>
@@ -864,7 +898,7 @@ h2.sp.in .w > span { transform: none; }
       <div>
         <div class="kicker caps" data-r><i></i><span>Luxury accommodation</span></div>
         <h2 data-r style="--d:.05s">Choose your stay.</h2>
-        <p class="lede" data-r style="--d:.1s">Garden View or Beachfront. Every guest enjoys the complete RESET experience.</p>
+        <p class="lede" data-r style="--d:.1s">Garden View or Beachfront. Every guest enjoys the complete RESET experience. Four nights, five days, 20 places.</p>
       </div>
       
     </div>
@@ -879,6 +913,7 @@ h2.sp.in .w > span { transform: none; }
           <p class="per caps">Per guest, your own room</p>
           <p>Four nights in a spacious king room with private outdoor Cleopatra bathtub. Full RESET education, hosted dining, professional photo and video assets, gifting, cultural experiences and follow-up.</p>
           <a class="btn caps" href="mailto:nicole@aestheticcoach.com.au?subject=RESET%20Fiji%202027%20-%20Garden%20View%20King%20application">Apply for Garden View</a>
+          <button class="btn line caps rooms" type="button" data-gal="garden">View room photos</button>
         </div>
       </article>
       <article class="stay">
@@ -890,6 +925,7 @@ h2.sp.in .w > span { transform: none; }
           <p class="per caps">Per guest, your own room</p>
           <p>Every inclusion of the Garden View experience, elevated with four nights in your own premium Beachfront King room overlooking Natadola Bay.</p>
           <a class="btn caps" href="mailto:nicole@aestheticcoach.com.au?subject=RESET%20Fiji%202027%20-%20Beachfront%20King%20application">Apply for Beachfront</a>
+          <button class="btn line caps rooms" type="button" data-gal="beach">View room photos</button>
         </div>
       </article>
     </div>
@@ -909,6 +945,49 @@ h2.sp.in .w > span { transform: none; }
     </div>
   </div>
 </section>
+
+<!-- PARTNER ADD-ONS -->
+<section class="partners light" id="partners">
+  <div class="wrap">
+    <div class="kicker caps" data-r><i></i><span>Bringing a partner</span></div>
+    <h2 data-r style="--d:.05s">Share Fiji with your partner.</h2>
+    <p class="lede" data-r style="--d:.1s">The partner add-on is for someone sharing your room. Choose from three tiers.</p>
+    <div class="pts">
+      <article class="pt" data-r>
+        <p class="no caps">Tier 1</p>
+        <h3>The Resort Escape</h3>
+        <p class="price">A$199</p>
+        <p class="per caps">Per partner · Four nights, five days</p>
+        <p class="tag">Relax, recharge and enjoy paradise.</p>
+        <p class="inc caps">Includes</p>
+        <ul><li>Four nights sharing the delegate's Garden View or Beachfront room, with no additional room charge.</li><li>Four daily buffet breakfasts at Sanasana or Navo.</li><li>Access to the resort's applicable pools, beach and recreational facilities.</li><li>Freedom to book golf, spa treatments, excursions or additional dining at their own expense.</li></ul>
+        <p class="note">Excludes retreat education, lunches, group dinners and exclusive activities.</p>
+      </article>
+      <article class="pt" data-r>
+        <p class="no caps">Tier 2</p>
+        <h3>The Luxury Social Experience</h3>
+        <p class="price">A$1,195</p>
+        <p class="per caps">Per partner · Four nights, five days</p>
+        <p class="tag">Your days are yours. Your evenings are unforgettable.</p>
+        <p class="inc caps">Includes everything in Tier 1, plus</p>
+        <ul><li>Monday: Exclusive Navo private dining experience, including degustation menu and three-hour cocktail package.</li><li>Tuesday: Themed dinner at Sanasana with the retreat community.</li><li>Wednesday: Exclusive beachfront celebration, with canapés, Matavuvale shared dining and three-hour cocktail package.</li><li>Hosted evening social and networking experiences.</li><li>Participation in cultural elements incorporated into the group evening celebrations.</li></ul>
+        <p class="note">Golf, spa and daytime resort activities remain at the partner's discretion and expense.</p>
+      </article>
+      <article class="pt" data-r>
+        <p class="no caps">Tier 3</p>
+        <h3>The Complete RESET Experience</h3>
+        <p class="price">A$4,495</p>
+        <p class="per caps">Per partner · Four nights, five days</p>
+        <p class="tag">Two people. One extraordinary experience.</p>
+        <p class="inc caps">Includes everything in Tier 2, plus</p>
+        <ul><li>All three days of business education and workshops.</li><li>Full access to the RESET expert faculty.</li><li>Business strategy, leadership, marketing, AI, automation and financial education.</li><li>All daytime conference catering and refreshments.</li><li>Professional photography and video content assets.</li><li>Guided breathwork and sound-healing experiences.</li><li>Curated retreat gifts and educational resources.</li><li>Collaborative business sessions and peer connection.</li><li>A personalised 90-day action plan and 30-day accountability catch-up.</li></ul>
+        <p class="note">This tier is for partners who want to participate fully, including the educational and business development experience.</p>
+      </article>
+    </div>
+    <div class="ptgo" data-r><a class="btn caps" href="mailto:nicole@aestheticcoach.com.au?subject=RESET%20Fiji%202027%20-%20partner%20add-on">Ask about bringing a partner</a></div>
+  </div>
+</section>
+
 
 <!-- FACULTY -->
 <section class="fac light" id="faculty">
@@ -1010,6 +1089,7 @@ h2.sp.in .w > span { transform: none; }
         </div>
       </article>
     </div>
+    <div class="team" data-r><div class="kicker caps"><i></i><span>A message from the team</span></div><div class="tv"><video controls playsinline preload="none" poster="media/team-1.jpg" src="media/team-1.mp4" aria-label="A video message about the RESET retreat"></video><video controls playsinline preload="none" poster="media/team-2.jpg" src="media/team-2.mp4" aria-label="A video message about the RESET retreat"></video></div></div>
   </div>
 </section>
 
@@ -1067,7 +1147,7 @@ h2.sp.in .w > span { transform: none; }
   <div class="orb" style="width:36vw;height:36vw;right:-12vw;bottom:-10vw" aria-hidden="true"></div>
   <div class="wrap grid">
     <div class="duo" data-r>
-      <img class="a" src="media/shoot-beach.jpg" srcset="media/m/shoot-beach.jpg 1280w, media/shoot-beach.jpg 2000w" sizes="(max-width: 900px) 90vw, 50vw" decoding="async" alt="A videographer filming with a cinema camera at the water's edge on a beach" loading="lazy">
+      <img class="a" src="media/alfie-camera.jpg" srcset="media/m/alfie-camera.jpg 1280w, media/alfie-camera.jpg 2000w" sizes="(max-width: 900px) 90vw, 50vw" decoding="async" alt="Alfie Lombardi photographing a woman holding an award in front of an Aesthetic Business Masters backdrop" loading="lazy">
       <img class="b" src="media/pool-hat.jpg" srcset="media/m/pool-hat.jpg 1280w, media/pool-hat.jpg 2000w" sizes="(max-width: 900px) 46vw, 26vw" decoding="async" alt="A guest in a straw hat and sunglasses smiling at the edge of the resort pool with a cocktail" loading="lazy">
     </div>
     <div>
@@ -1106,12 +1186,12 @@ h2.sp.in .w > span { transform: none; }
         <article class="day" data-r>
           <div class="date"><b>30</b><span class="caps">Monday / Aug</span></div>
           <div><h3>Know your business</h3><p>Full-day business education, insight and implementation.</p>
-            <div class="eve"><span class="caps">The RESET Welcome Dinner</span>Begin your retreat at Sanasana Restaurant with The Silk Road Spread, a themed buffet with a two-hour Classic Beverage Package.</div></div>
+            <div class="eve"><span class="caps">The RESET Welcome Dinner</span>Begin your retreat with an exclusive private dining experience at Navo, with a degustation menu and a three-hour cocktail package.</div></div>
         </article>
         <article class="day" data-r>
           <div class="date"><b>31</b><span class="caps">Tuesday / Aug</span></div>
           <div><h3>Create your momentum</h3><p>A full day of marketing, systems, growth and creative strategy.</p>
-            <div class="eve"><span class="caps">The Mastermind Dinner</span>Back to Sanasana Restaurant for the Taj Twilights themed buffet, a two-hour Classic Beverage Package and the conversations that follow.</div></div>
+            <div class="eve"><span class="caps">The Mastermind Dinner</span>Dinner at Sanasana Restaurant with the Taj Twilights themed buffet, a two-hour Classic Beverage Package and the conversations that follow.</div></div>
         </article>
         <article class="day" data-r>
           <div class="date"><b>01</b><span class="caps">Wednesday / Sep</span></div>
@@ -1134,7 +1214,7 @@ h2.sp.in .w > span { transform: none; }
   <div class="wrap">
     <div class="kicker caps" data-r><i></i><span>Dining &amp; connection</span></div>
     <h2 data-r style="--d:.05s">Beautiful tables. Better conversations.</h2>
-    <p class="lede" data-r style="--d:.1s">Every hosted evening has been designed to bring people together, with inspiring conversations, exceptional hospitality and settings worth remembering.</p>
+    <p class="lede" data-r style="--d:.1s">Each night is at a different venue. Every hosted evening has been designed to bring people together, with inspiring conversations, exceptional hospitality and settings worth remembering.</p>
   </div>
 </section>
 
@@ -1153,9 +1233,9 @@ h2.sp.in .w > span { transform: none; }
     <div class="reel" style="margin-top:0" data-r>
       <div class="story" id="foodStory" tabindex="0" role="group" aria-label="Photographs of dining at the resort. Tap, swipe or use the arrow keys to move through them.">
         <div class="bars" aria-hidden="true"></div>
-        <figure class="on"><img src="media/nic-sana-table-sea.jpg" srcset="media/m/nic-sana-table-sea.jpg 1280w, media/nic-sana-table-sea.jpg 2000w" sizes="(max-width: 900px) 100vw, 90vw" loading="lazy" decoding="async" alt="A long table set with red and amber glasses, open doors looking across the lawn to the sea"><figcaption><small>Sanasana</small>Where Monday and Tuesday are served.</figcaption></figure>
+        <figure class="on"><img src="media/nic-sana-table-sea.jpg" srcset="media/m/nic-sana-table-sea.jpg 1280w, media/nic-sana-table-sea.jpg 2000w" sizes="(max-width: 900px) 100vw, 90vw" loading="lazy" decoding="async" alt="A long table set with red and amber glasses, open doors looking across the lawn to the sea"><figcaption><small>Sanasana</small>Where Tuesday's dinner is served.</figcaption></figure>
         <figure><img data-src="media/nic-sana-welcome.jpg" data-src-m="media/m/nic-sana-welcome.jpg" alt="Set tables in front of palms, thatched bures and the ocean"><figcaption><small>The terrace</small>Tables that look out to the water.</figcaption></figure>
-        <figure><img data-src="media/nic-sana-grill.jpg" data-src-m="media/m/nic-sana-grill.jpg" alt="Vegetable and meat skewers cooking on a grill"><figcaption><small>Monday</small>Skewers over the grill.</figcaption></figure>
+        <figure><img data-src="media/nic-sana-grill.jpg" data-src-m="media/m/nic-sana-grill.jpg" alt="Vegetable and meat skewers cooking on a grill"><figcaption><small>The grill</small>Skewers over the grill.</figcaption></figure>
         <figure><img data-src="media/nic-sana-bites.jpg" data-src-m="media/m/nic-sana-bites.jpg" alt="A tiered glass stand of small desserts and drinks"><figcaption><small>To begin</small>Small plates and shot glasses.</figcaption></figure>
         <figure><img data-src="media/nic-sana-carve.jpg" data-src-m="media/m/nic-sana-carve.jpg" alt="A chef carving roast chicken"><figcaption><small>The carvery</small>Carved while you watch.</figcaption></figure>
         <figure><img data-src="media/nic-sana-room.jpg" data-src-m="media/m/nic-sana-room.jpg" alt="The restaurant with folding doors open to a green garden"><figcaption><small>The room</small>Open to the garden.</figcaption></figure>
@@ -1335,7 +1415,7 @@ h2.sp.in .w > span { transform: none; }
     <div class="sealring" data-r><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ringp" d="M100,100 m-93,0 a93,93 0 1,1 186,0 a93,93 0 1,1 -186,0"/></defs><text><textPath href="#ringp" textLength="578" lengthAdjust="spacing">Reset · Fiji 2027 · Natadola Bay · 29 August - 2 September · </textPath></text></svg><img class="seal" src="media/seal-white.png" alt="Aesthetic Business Masters seal"></div>
     <div class="kicker caps" data-r><i></i><span>Your RESET starts here</span><i></i></div>
     <h2 data-r style="--d:.05s">Your next chapter begins in Fiji.</h2>
-    <p class="lede" data-r style="--d:.1s">29 August - 2 September 2027. InterContinental Fiji Golf Resort &amp; Spa, Natadola Bay.</p>
+    <p class="lede" data-r style="--d:.1s">29 August - 2 September 2027. Four nights, five days. 20 places. InterContinental Fiji Golf Resort &amp; Spa, Natadola Bay.</p>
 
     <div class="pair" data-r>
       <div><span class="caps">Garden View experience</span><b>A$6,997</b><p>Four nights in a spacious Garden View King room, with the full RESET experience.</p></div>
@@ -1378,7 +1458,7 @@ h2.sp.in .w > span { transform: none; }
     </div>
 
     <div class="go" data-r>
-      <p class="caps" style="color:var(--sand)">Limited places</p>
+      <p class="caps" style="color:var(--sand)">Limited to 20 places</p>
       <a class="btn caps" href="mailto:nicole@aestheticcoach.com.au?subject=RESET%20Fiji%202027%20application">Apply to secure your spot</a>
       <a class="mail" href="mailto:nicole@aestheticcoach.com.au?subject=RESET%20Fiji%202027%20application">nicole@aestheticcoach.com.au</a>
     </div>
@@ -1394,6 +1474,7 @@ h2.sp.in .w > span { transform: none; }
       <ul class="caps">
         <li><a href="#experience">The experience</a></li>
         <li><a href="#stays">Stays</a></li>
+        <li><a href="#partners">Partners</a></li>
         <li><a href="#faculty">Faculty</a></li>
         <li><a href="#program">Program</a></li>
         <li><a href="#days">Five days</a></li>
@@ -1810,6 +1891,40 @@ h2.sp.in .w > span { transform: none; }
   }
 })();
 
+document.querySelectorAll('.tv video').forEach(function (v) { v.addEventListener('play', function () { document.querySelectorAll('.tv video').forEach(function (o) { if (o !== v) o.pause(); }); }); });
+</script>
+<dialog class="gal" id="gal" aria-label="Room photographs">
+  <div class="gtop"><h3></h3><button type="button" class="caps x">Close</button></div>
+  <div class="shotbox"><img src="data:," alt=""></div>
+  <div class="gnav"><button type="button" class="caps p">Previous</button><span class="caps"></span><button type="button" class="caps n">Next</button></div>
+  <p></p>
+</dialog>
+<script>
+(function () {
+  var sets = {
+    garden: { title: 'Garden View King', shots: [
+      ['media/room-garden-brochure.jpg', 'A Garden View King room with its balcony', 'Garden View King room.'],
+      ['media/room-bed.jpg', 'A king bed dressed in white linen', 'A king room at the resort, shown as a guide.'],
+      ['media/bath.jpg', 'A guest in a robe running a deep bath', 'A bath at the resort, shown as a guide.']] },
+    beach: { title: 'Beachfront King', shots: [
+      ['media/room-beach-brochure.jpg', 'A Beachfront King balcony looking over palms to Natadola Bay', 'The view from a Beachfront King balcony.'],
+      ['media/sunset-roofs.jpg', 'Sunset over Natadola Bay across the beachfront rooftops', 'Sunset over the beachfront rooftops.']] }
+  };
+  var d = document.getElementById('gal'); if (!d || !d.showModal) { document.querySelectorAll('.rooms').forEach(function (b) { b.hidden = true; }); return; }
+  var img = d.querySelector('img'), set, at = 0;
+  var show = function (k) { var s = set.shots; at = (k + s.length) % s.length; img.src = s[at][0]; img.alt = s[at][1]; d.querySelector('p').textContent = s[at][2]; d.querySelector('.gnav span').textContent = (at + 1) + ' / ' + s.length; };
+  var open = function (key) { set = sets[key]; d.querySelector('h3').textContent = set.title; show(0); d.showModal(); };
+  document.querySelectorAll('.stay').forEach(function (a) {
+    var b = a.querySelector('.rooms'); if (!b) return;
+    b.addEventListener('click', function () { open(b.dataset.gal); });
+    a.querySelector('img').addEventListener('click', function () { open(b.dataset.gal); });
+  });
+  d.querySelector('.p').addEventListener('click', function () { show(at - 1); });
+  d.querySelector('.n').addEventListener('click', function () { show(at + 1); });
+  d.querySelector('.x').addEventListener('click', function () { d.close(); });
+  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+  d.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+})();
 </script>
 </body>
 </html>
