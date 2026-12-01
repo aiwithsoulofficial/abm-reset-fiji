@@ -801,6 +801,10 @@ h2.sp.in .w > span { transform: none; }
 .gal .shotbox { display: flex; align-items: center; justify-content: center; height: min(62vh, 620px); margin: 14px 0; }
 .gal .shotbox img { max-width: min(100%, 760px); max-height: 100%; width: 100%; height: 100%; object-fit: contain; }
 .gal p { margin-top: 12px; font-size: 13px; line-height: 1.5; color: var(--cream); text-align: center; }
+/* room photos are shown whole */
+.stay { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
+.stays .stay > img { width: 100%; height: auto; min-height: 0; aspect-ratio: auto; align-self: center; cursor: pointer; }
+.gal .shotbox img { max-width: 100%; }
 </style>
 </head>
 <body>
@@ -905,7 +909,7 @@ h2.sp.in .w > span { transform: none; }
     <div class="seg" role="group" aria-label="Choose your stay" data-r><button type="button" aria-pressed="true">Garden View<b>A$6,997</b></button><button type="button" aria-pressed="false">Beachfront<b>A$7,997</b></button><i aria-hidden="true"></i></div>
     <div class="flick" id="stayFlick" data-r tabindex="0" aria-label="The two stays, one at a time">
       <article class="stay">
-        <img src="media/room-outdoor-bath.jpg" srcset="media/m/room-outdoor-bath.jpg 1280w, media/room-outdoor-bath.jpg 2000w" sizes="(max-width: 900px) 100vw, 60vw" decoding="async" style="object-position:92% 50%" alt="A guest in a robe sitting on a freestanding bathtub in a private outdoor courtyard at the resort" loading="lazy">
+        <img src="media/room-garden-balcony.jpg" srcset="media/m/room-garden-balcony.jpg 1280w, media/room-garden-balcony.jpg 1920w" sizes="(max-width: 900px) 100vw, 64vw" width="1920" height="1080" decoding="async" alt="A Garden View King room opening to a furnished balcony over the gardens" loading="lazy">
         <div class="txt">
           <p class="no caps">Stay 01</p>
           <h3>Garden View King</h3>
@@ -917,7 +921,7 @@ h2.sp.in .w > span { transform: none; }
         </div>
       </article>
       <article class="stay">
-        <img src="media/sunset-roofs.jpg" srcset="media/m/sunset-roofs.jpg 1280w, media/sunset-roofs.jpg 2000w" sizes="(max-width: 900px) 100vw, 60vw" decoding="async" alt="Sunset over Natadola Bay, seen across the beachfront rooftops and palms of InterContinental Fiji" loading="lazy">
+        <img src="media/room-beach-view.jpg" srcset="media/m/room-beach-view.jpg 1280w, media/room-beach-view.jpg 1920w" sizes="(max-width: 900px) 100vw, 64vw" width="1920" height="1080" decoding="async" alt="A Beachfront King room opening to a terrace with a bathtub and the beach beyond" loading="lazy">
         <div class="txt">
           <p class="no caps">Stay 02</p>
           <h3>Beachfront King</h3>
@@ -1903,12 +1907,14 @@ document.querySelectorAll('.tv video').forEach(function (v) { v.addEventListener
 (function () {
   var sets = {
     garden: { title: 'Garden View King', shots: [
-      ['media/room-garden-brochure.jpg', 'A Garden View King room with its balcony', 'Garden View King room.'],
+      ['media/room-garden-balcony.jpg', 'A Garden View King room opening to its balcony', 'Garden View King room and balcony.'],
+      ['media/room-garden-view.jpg', 'A Garden View King room looking out to the garden', 'Garden View King room.'],
       ['media/room-outdoor-bath.jpg', 'A freestanding bathtub in a private outdoor courtyard', 'A private outdoor bathtub at the resort, shown as a guide.'],
       ['media/room-bed.jpg', 'A king bed dressed in white linen', 'A king room at the resort, shown as a guide.'],
       ['media/bath.jpg', 'A guest in a robe running a deep bath', 'A bath at the resort, shown as a guide.']] },
     beach: { title: 'Beachfront King', shots: [
-      ['media/room-beach-brochure.jpg', 'A Beachfront King balcony looking over palms to Natadola Bay', 'The view from a Beachfront King balcony.'],
+      ['media/room-beach-view.jpg', 'A Beachfront King room opening to a terrace and the beach', 'Beachfront King room and terrace.'],
+      ['media/room-beach-balcony.jpg', 'A Beachfront King room with a balcony looking over Natadola Bay', 'Beachfront King room and balcony.'],
       ['media/sunset-roofs.jpg', 'Sunset over Natadola Bay across the beachfront rooftops', 'Sunset over the beachfront rooftops.']] }
   };
   var d = document.getElementById('gal'); if (!d || !d.showModal) { document.querySelectorAll('.rooms').forEach(function (b) { b.hidden = true; }); return; }
