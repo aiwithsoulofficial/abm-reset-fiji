@@ -805,6 +805,18 @@ h2.sp.in .w > span { transform: none; }
 .stay { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
 .stays .stay > img { width: 100%; height: auto; min-height: 0; aspect-ratio: auto; align-self: center; cursor: pointer; }
 .gal .shotbox img { max-width: 100%; }
+/* resort food and drink */
+.tastes { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 5vh, 56px) clamp(16px, 2vw, 28px); margin-top: clamp(44px, 7vh, 84px); }
+.taste.five, .tastes .fine { grid-column: 1 / -1; }
+.taste h3 { color: var(--ivory); }
+.taste p { margin: 8px 0 16px; font-size: 15px; color: var(--cream); }
+.tg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.five .tg { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.tg button { display: block; padding: 0; overflow: hidden; aspect-ratio: 4 / 3; border: 1px solid rgba(213, 204, 178, .24); }
+.tg img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.tg button:hover img { transform: scale(1.05); }
+.tastes .fine { font-size: 13px; color: var(--mist); margin: 0; }
+@media (max-width: 760px) { .tastes { grid-template-columns: 1fr; } .five .tg { grid-template-columns: 1fr 1fr; } .five .tg button:last-child { grid-column: 1 / -1; } }
 </style>
 </head>
 <body>
@@ -1255,6 +1267,12 @@ h2.sp.in .w > span { transform: none; }
         <p class="hint caps" aria-hidden="true">Tap to move. Hold to pause.</p>
       </div>
       <p class="fine">Sanasana Restaurant and resort celebration photography, shown as a guide.</p>
+    </div>
+    <div class="tastes" data-r>
+      <div class="taste two"><h3>Breakfast</h3><p>Daily resort breakfast is part of every stay.</p><div class="tg"><button type="button" data-food="0" aria-label="Enlarge: A resort breakfast spread seen from above, with eggs, pastries, fruit and coffee"><img src="media/m/food-breakfast-spread.jpg" alt="A resort breakfast spread seen from above, with eggs, pastries, fruit and coffee" loading="lazy" decoding="async"></button><button type="button" data-food="1" aria-label="Enlarge: A cooked breakfast on a table beside the beach and palms"><img src="media/m/food-breakfast-beach.jpg" alt="A cooked breakfast on a table beside the beach and palms" loading="lazy" decoding="async" style="object-position:50% 82%"></button></div></div>
+      <div class="taste two"><h3>Cocktails and canapes</h3><p>A taste of the resort&#39;s evenings.</p><div class="tg"><button type="button" data-food="2" aria-label="Enlarge: Three resort cocktails with hibiscus flowers and ice"><img src="media/m/food-cocktails.jpg" alt="Three resort cocktails with hibiscus flowers and ice" loading="lazy" decoding="async"></button><button type="button" data-food="3" aria-label="Enlarge: A staff member carrying a tray of canapes beside the pool"><img src="media/m/food-canapes.jpg" alt="A staff member carrying a tray of canapes beside the pool" loading="lazy" decoding="async" style="object-position:0% 50%"></button></div></div>
+      <div class="taste five"><h3>From the resort kitchens</h3><p>Tap a photograph to see it larger.</p><div class="tg"><button type="button" data-food="4" aria-label="Enlarge: A table of resort dishes, salads and share plates"><img src="media/m/food-spread.jpg" alt="A table of resort dishes, salads and share plates" loading="lazy" decoding="async"></button><button type="button" data-food="5" aria-label="Enlarge: A dining table seen from above, set with seafood and share plates"><img src="media/m/food-long-table.jpg" alt="A dining table seen from above, set with seafood and share plates" loading="lazy" decoding="async"></button><button type="button" data-food="6" aria-label="Enlarge: A steak with potatoes and sauce"><img src="media/m/food-steak.jpg" alt="A steak with potatoes and sauce" loading="lazy" decoding="async"></button><button type="button" data-food="7" aria-label="Enlarge: A dish being finished by hand over a bowl of ice"><img src="media/m/food-plating.jpg" alt="A dish being finished by hand over a bowl of ice" loading="lazy" decoding="async"></button><button type="button" data-food="8" aria-label="Enlarge: A dish served in a wooden boat with salads around it"><img src="media/m/food-boat-dish.jpg" alt="A dish served in a wooden boat with salads around it" loading="lazy" decoding="async"></button></div></div>
+      <p class="fine">Resort food and drink, shown as a guide. These photographs are not a particular night&#39;s menu.</p>
     </div>
   </div>
 </section>
@@ -1897,7 +1915,7 @@ h2.sp.in .w > span { transform: none; }
 
 document.querySelectorAll('.tv video').forEach(function (v) { v.addEventListener('play', function () { document.querySelectorAll('.tv video').forEach(function (o) { if (o !== v) o.pause(); }); }); });
 </script>
-<dialog class="gal" id="gal" aria-label="Room photographs">
+<dialog class="gal" id="gal" aria-label="Photographs">
   <div class="gtop"><h3></h3><button type="button" class="caps x">Close</button></div>
   <div class="shotbox"><img src="data:," alt=""></div>
   <div class="gnav"><button type="button" class="caps p">Previous</button><span class="caps"></span><button type="button" class="caps n">Next</button></div>
@@ -1912,6 +1930,16 @@ document.querySelectorAll('.tv video').forEach(function (v) { v.addEventListener
       ['media/room-outdoor-bath.jpg', 'A freestanding bathtub in a private outdoor courtyard', 'A private outdoor bathtub at the resort, shown as a guide.'],
       ['media/room-bed.jpg', 'A king bed dressed in white linen', 'A king room at the resort, shown as a guide.'],
       ['media/bath.jpg', 'A guest in a robe running a deep bath', 'A bath at the resort, shown as a guide.']] },
+    food: { title: 'Resort food and drink', shots: [
+      ['media/food-breakfast-spread.jpg', 'A resort breakfast spread seen from above, with eggs, pastries, fruit and coffee', 'Resort food and drink, shown as a guide.'],
+      ['media/food-breakfast-beach.jpg', 'A cooked breakfast on a table beside the beach and palms', 'Resort food and drink, shown as a guide.'],
+      ['media/food-cocktails.jpg', 'Three resort cocktails with hibiscus flowers and ice', 'Resort food and drink, shown as a guide.'],
+      ['media/food-canapes.jpg', 'A staff member carrying a tray of canapes beside the pool', 'Resort food and drink, shown as a guide.'],
+      ['media/food-spread.jpg', 'A table of resort dishes, salads and share plates', 'Resort food and drink, shown as a guide.'],
+      ['media/food-long-table.jpg', 'A dining table seen from above, set with seafood and share plates', 'Resort food and drink, shown as a guide.'],
+      ['media/food-steak.jpg', 'A steak with potatoes and sauce', 'Resort food and drink, shown as a guide.'],
+      ['media/food-plating.jpg', 'A dish being finished by hand over a bowl of ice', 'Resort food and drink, shown as a guide.'],
+      ['media/food-boat-dish.jpg', 'A dish served in a wooden boat with salads around it', 'Resort food and drink, shown as a guide.']] },
     beach: { title: 'Beachfront King', shots: [
       ['media/room-beach-view.jpg', 'A Beachfront King room opening to a terrace and the beach', 'Beachfront King room and terrace.'],
       ['media/room-beach-balcony.jpg', 'A Beachfront King room with a balcony looking over Natadola Bay', 'Beachfront King room and balcony.'],
@@ -1920,7 +1948,8 @@ document.querySelectorAll('.tv video').forEach(function (v) { v.addEventListener
   var d = document.getElementById('gal'); if (!d || !d.showModal) { document.querySelectorAll('.rooms').forEach(function (b) { b.hidden = true; }); return; }
   var img = d.querySelector('img'), set, at = 0;
   var show = function (k) { var s = set.shots; at = (k + s.length) % s.length; img.src = s[at][0]; img.alt = s[at][1]; d.querySelector('p').textContent = s[at][2]; d.querySelector('.gnav span').textContent = (at + 1) + ' / ' + s.length; };
-  var open = function (key) { set = sets[key]; d.querySelector('h3').textContent = set.title; show(0); d.showModal(); };
+  var open = function (key, k) { set = sets[key]; d.setAttribute('aria-label', set.title); d.querySelector('h3').textContent = set.title; show(k || 0); d.showModal(); };
+  document.querySelectorAll('[data-food]').forEach(function (b) { b.addEventListener('click', function () { open('food', +b.dataset.food); }); });
   document.querySelectorAll('.stay').forEach(function (a) {
     var b = a.querySelector('.rooms'); if (!b) return;
     b.addEventListener('click', function () { open(b.dataset.gal); });
