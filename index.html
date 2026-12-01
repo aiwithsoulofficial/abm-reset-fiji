@@ -905,7 +905,7 @@ h2.sp.in .w > span { transform: none; }
     <div class="seg" role="group" aria-label="Choose your stay" data-r><button type="button" aria-pressed="true">Garden View<b>A$6,997</b></button><button type="button" aria-pressed="false">Beachfront<b>A$7,997</b></button><i aria-hidden="true"></i></div>
     <div class="flick" id="stayFlick" data-r tabindex="0" aria-label="The two stays, one at a time">
       <article class="stay">
-        <img src="media/room-bath.jpg" srcset="media/m/room-bath.jpg 1280w, media/room-bath.jpg 2000w" sizes="(max-width: 900px) 100vw, 60vw" decoding="async" alt="A king room at InterContinental Fiji opening to a private terrace with an outdoor Cleopatra bathtub" loading="lazy">
+        <img src="media/room-outdoor-bath.jpg" srcset="media/m/room-outdoor-bath.jpg 1280w, media/room-outdoor-bath.jpg 2000w" sizes="(max-width: 900px) 100vw, 60vw" decoding="async" style="object-position:92% 50%" alt="A guest in a robe sitting on a freestanding bathtub in a private outdoor courtyard at the resort" loading="lazy">
         <div class="txt">
           <p class="no caps">Stay 01</p>
           <h3>Garden View King</h3>
@@ -1022,7 +1022,7 @@ h2.sp.in .w > span { transform: none; }
         </div>
       </article>
       <article class="prof">
-        <figure class="port"><img src="media/fac-jade.jpg" alt="Jade Spehr in a sage green satin shirt, holding a folder" loading="lazy"><button class="play caps" type="button" data-vid="media/fac-jade.mp4">Hear from Jade</button></figure>
+        <figure class="port"><img src="media/fac-jade-studio.jpg" style="object-position:50% 18%" alt="Jade Spehr smiling, in a sage green satin shirt and white trousers" loading="lazy"><button class="play caps" type="button" data-vid="media/fac-jade.mp4">Hear from Jade</button></figure>
         <div class="txt">
           <p class="no caps">02 / Profit and numbers</p>
           <h3>Jade Spehr</h3>
@@ -1034,7 +1034,7 @@ h2.sp.in .w > span { transform: none; }
         </div>
       </article>
       <article class="prof">
-        <figure class="port"><img src="media/fac-aaron.jpg" style="object-position:22% 18%" alt="Aaron Spehr, smiling, in a black t-shirt" loading="lazy"></figure>
+        <figure class="port"><img src="media/fac-aaron-studio.jpg" style="object-position:50% 18%" alt="Aaron Spehr smiling, in a dark olive button shirt" loading="lazy"></figure>
         <div class="txt">
           <p class="no caps">03 / Conversion and systems</p>
           <h3>Aaron Spehr</h3>
@@ -1904,6 +1904,7 @@ document.querySelectorAll('.tv video').forEach(function (v) { v.addEventListener
   var sets = {
     garden: { title: 'Garden View King', shots: [
       ['media/room-garden-brochure.jpg', 'A Garden View King room with its balcony', 'Garden View King room.'],
+      ['media/room-outdoor-bath.jpg', 'A freestanding bathtub in a private outdoor courtyard', 'A private outdoor bathtub at the resort, shown as a guide.'],
       ['media/room-bed.jpg', 'A king bed dressed in white linen', 'A king room at the resort, shown as a guide.'],
       ['media/bath.jpg', 'A guest in a robe running a deep bath', 'A bath at the resort, shown as a guide.']] },
     beach: { title: 'Beachfront King', shots: [
