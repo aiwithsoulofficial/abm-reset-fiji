@@ -1698,8 +1698,9 @@ h2.sp.in .w > span { transform: none; }
   hinge(prev('value'), document.getElementById('value'), '80%');
   var duoB = $('.duo .b');
   function turn() {
-    var y = window.scrollY, a = (y * .045).toFixed(2) + 'deg';
-    for (var i = 0; i < hinges.length; i++) hinges[i].style.rotate = a;
+    // each seal sits upright (A at the top) when it is in the middle of the screen, and turns as it moves away
+    var mid = window.innerHeight / 2;
+    for (var i = 0; i < hinges.length; i++) { var hr = hinges[i].getBoundingClientRect(); hinges[i].style.rotate = ((mid - hr.top - hr.height / 2) * .045).toFixed(2) + 'deg'; }
     if (duoB && !still) { var r = duoB.parentNode.getBoundingClientRect(); duoB.style.setProperty('--p', ((r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight * -8).toFixed(2)); }
   }
   var turning = false;
